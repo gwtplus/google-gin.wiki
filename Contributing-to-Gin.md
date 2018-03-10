@@ -19,7 +19,7 @@ This process applies for committers and non-committers alike.
 
 **Process:** 
 1. Create an issue in the GIN issue tracker, if needed. For simple internal changes, this step can be omitted. 
-2. Using http://codereview.appspot.com, submit your patch for review to aragos@gmail.com, cc: google-gin@googlegroups.com and add a comment to your issue that contains the review url.
+2. Using http://codereview.appspot.com, submit your patch for review to **aragos**@**gmail.com**, cc: **google-gin**@**googlegroups.com** and add a comment to your issue that contains the review url.
 3. Once the review is complete (ending in an LGTM): 
    * If you are a committer, submit. 
    * If you are not a committer, ask a committer to submit your updated patch.
