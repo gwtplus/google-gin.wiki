@@ -48,6 +48,7 @@ P = Planned (possible)
 | Custom injections | N/A | A | A | N/A | N/A | N/A | N/A |
 | Throwing/checked provider | N/A | N/A | A | N/A | N/A | N/A | N/A |
 | Inject Package Private Types | A | A | A | N/A | N/A | A | N/A |
+
 \* using GinModule
 
 ## Runtime
