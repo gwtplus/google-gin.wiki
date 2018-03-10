@@ -1,4 +1,4 @@
-This tutorial will show how a simple GWT widget can be constructed with GIN. You should be already familiar with Guice - if not, then please read the Guice User Guide for an introductory overview of Guice concepts.
+This tutorial will show how a simple GWT widget can be constructed with GIN. You should be already familiar with Guice - if not, then please read the [Guice User Guide](https://github.com/google/guice/wiki) for an introductory overview of Guice concepts.
 
 Introduction
 In regular Guice, you would use:
