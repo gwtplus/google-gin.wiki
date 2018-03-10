@@ -6,16 +6,19 @@ In addition to the changes necessary to support the hierarchical binding collect
 This document summarizes the changes that had to be made to Gin, and attempts to explain the algorithm for creating and positioning the implicit bindings (resolution).
 
 # Changes throughout Gin
-Split out the code for storing bindings from BindingProcessor into GinjectorBindings
-Modify GinjectorBindings to be hierarchical
-GinjectorGenerator had to be updated to produce code for all GinjectorBindings in the hierarchy.
-ParentBinding and ChildBinding were added to the types of bindings, to support inheriting a binding from a parent and receiving an exposed binding from a child, respectively.
-Many files were changed to respect the new hierarchical bindings.
-Create a BindingResolver that performs the resolution steps. Initial version used a tree-based algorithm that failed horribly when cycles were present. The algorithm documented here is version 2, which deals much more gracefully with cycles.
-Create a class Dependency for representing dependencies between types (eg Foo -> Bar)
-Modify the codebase to return Set<Dependency> instead of Set<Key<?>> any places dependencies were managed, and correctly set the optional/lazy bits.
+* Split out the code for storing bindings from BindingProcessor into GinjectorBindings
+* Modify GinjectorBindings to be hierarchical
+  * GinjectorGenerator had to be updated to produce code for all GinjectorBindings in the hierarchy.
+  * ParentBinding and ChildBinding were added to the types of bindings, to support inheriting a binding from a parent and receiving an exposed binding from a child, respectively.
+  * Many files were changed to respect the new hierarchical bindings.
+* Create a BindingResolver that performs the resolution steps. Initial version used a tree-based algorithm that failed horribly when cycles were present. The algorithm documented here is version 2, which deals much more gracefully with cycles.
+* Create a class Dependency for representing dependencies between types (eg Foo -> Bar)
+  * Modify the codebase to return Set<Dependency> instead of Set<Key<?>> any places dependencies were managed, and correctly set the optional/lazy bits.
+
 ## Dependency Graph
-The dependency graph has Keys as nodes and dependencies between Keys as edges. Each edge is labeled with some additional information: * Eager: An eager edge means that the target key is injected when the source key gets injected. This is the case of most dependencies. An example of a non-Eager dependency would be the dependency from Provider<Foo> to Foo. The injection of Foo only happens when the get() method in the provider is called. * Optional: An optional edge indicates that the target of the dependency is @Inject(optional=true) in the source. If we're unable to resolve a binding for the target it does not represent an error.
+The dependency graph has Keys as nodes and dependencies between Keys as edges. Each edge is labeled with some additional information: 
+* Eager: An eager edge means that the target key is injected when the source key gets injected. This is the case of most dependencies. An example of a non-Eager dependency would be the dependency from Provider<Foo> to Foo. The injection of Foo only happens when the get() method in the provider is called. 
+* Optional: An optional edge indicates that the target of the dependency is @Inject(optional=true) in the source. If we're unable to resolve a binding for the target it does not represent an error.
 
 ## Injector Hierarchy
 Installing a private module creates a new child injector that contains the bindings from the private module. As in Guice, child injectors can inherit bindings from parent injectors. Bindings from a child injector are only available to the parent injector if they are explicitly exposed.
@@ -25,7 +28,11 @@ It is worth noting that these injectors do not directly correspond to the Ginjec
 # Resolution
 The resolution process is roughly responsible for making Gin injectors behave similarly to Guice injectors. The process by which Guice resolves each binding is documented here. Unfortunately, since Gin has to produce the code for the Ginjector at compile time it is not possible to use an identical process to Guice.
 
-To accomplish similar behavior, we satisfy dependencies for each injector according to the following: 1. If a child injector needs a binding that a parent has available, the child will use the parent's binding. 1. If an injector needs a binding that isn't already available to it, it will cause the binding to be created, and positioned as high as possible subject to the following constraints: * All of the bindings that it depends on are available (either at or above the injector) * There is not already a binding for that key at any of the child injectors.
+To accomplish similar behavior, we satisfy dependencies for each injector according to the following: 
+1. If a child injector needs a binding that a parent has available, the child will use the parent's binding. 
+2. If an injector needs a binding that isn't already available to it, it will cause the binding to be created, and positioned as high as possible subject to the following constraints: 
+    * All of the bindings that it depends on are available (either at or above the injector) 
+    * There is not already a binding for that key at any of the child injectors.
 
 There are several observations about the above process that are important to make. The most important is that the order of the visiting the injectors for resolution does not matter. Since we always place things as high as possible, and the only thing that constrains positions initially is the pre-existing bindings, it is impossible for any decisions we make to affect future positions.
 
