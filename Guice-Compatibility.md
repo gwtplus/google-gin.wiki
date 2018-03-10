@@ -19,7 +19,7 @@ P = Planned (possible)
 ## Configuration
 | Feature | Guice 1.0 | Guice 2.0 | Guice 3.0 | GIN 1.0 | GIN 1.5 | GIN 2.0 | GIN 2.1 |
 |:--------|:----------|:----------|:----------|:--------|:--------|:--------|:--------|
-| Modules | A | A | A | A (GinModule) | A | A | A |
+| Modules | A | A | A | A* | A | A | A |
 | Provider bindings | A | A | A | A | A | A | A |
 | Provider methods | N/A | A | A | A | A | A | A |
 | toInstance bindings | A | A | A | N/A | N/A | N/A | N/A |
@@ -48,6 +48,7 @@ P = Planned (possible)
 | Custom injections | N/A | A | A | N/A | N/A | N/A | N/A |
 | Throwing/checked provider | N/A | N/A | A | N/A | N/A | N/A | N/A |
 | Inject Package Private Types | A | A | A | N/A | N/A | A | N/A |
+\* using GinModule
 
 ## Runtime
 
