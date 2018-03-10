@@ -1,5 +1,5 @@
 # How does GIN work?
-GIN uses Guice at compile-time via a GWT Generator. The generator creates an implementation of your Ginjector interfaces.
+GIN uses [Guice](https://github.com/google/guice) at compile-time via a [GWT Generator](http://www.gwtproject.org/javadoc/latest/com/google/gwt/core/ext/Generator.html). The generator creates an implementation of your Ginjector interfaces.
 
 # Does GIN have runtime overhead?
 No, it shouldn't -- it essentially generates the exact code you'd use if you did the dependency injection and object construction by hand. You can look for yourself by compiling your GWT application with PRETTY mode and looking at the JavaScript.
@@ -34,5 +34,5 @@ This can happen when Gin tries to instantiate an interface by calling GWT.create
 **Note:** This can also happen when using @Optional injection - if the injected parameter is of an interface type and the interface is not bound, Gin will not use optional injection but call GWT.create on the interface, potentially causing this error.
 
 ***
-**Note:** Please don't ask questions in the comments below but join and ask the GIN discussion group instead. We won't answer questions in the comments!
+**Note:** Please don't ask questions in the comments below but join and ask the [GIN discussion group](http://groups.google.com/group/google-gin) instead. We won't answer questions in the comments!
 
