@@ -1,4 +1,4 @@
-[**Site**](http://metteo.github.io/google-gin/]
+[**Site**](http://metteo.github.io/google-gin/)
 
 [**Javadoc 2.1.2**](http://metteo.github.io/google-gin/2.1.2/javadoc/)
 
