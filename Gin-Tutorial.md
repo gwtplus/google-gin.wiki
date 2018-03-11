@@ -16,13 +16,21 @@ Fortunately in GWT there is a different idiom which accomplishes the same purpos
 
 # Using Gin
 ## Step 1. Inheriting the GIN module
-`<module> ... <inherits name="com.google.gwt.inject.Inject"/> ... </module>`
+```
+<module>
+    ...
+    <inherits name="com.google.gwt.inject.Inject"/>
+    ...
+</module>
+```
 
 ## Step 2. Defining the Ginjector
 Declare an interface with methods that return the desired types:
-
-`public interface MyWidgetGinjector extends Ginjector { MyWidgetMainPanel getMainPanel(); }`
-
+```
+public interface MyWidgetGinjector extends Ginjector {
+    MyWidgetMainPanel getMainPanel(); 
+}
+```
 Experienced GWT users will notice the similarity to the way GWT image bundles and messages are done: You simply create a method for each object type you want to create, and the an implementation of the interface gets generated for you **at compile time**.
 
 Note that you only need to create injector methods for classes that you would directly access in your top-level initialization code, such as the UI classes to install in your `RootPanel`. You don't need to create injector methods for lower-level classes that will be automatically injected. So for example, if Class `A` uses class `B` which uses class `C`, you only need to create an injector method for `A`, as the other classes `B` and `C` will automatically be injected into `A`.
@@ -88,22 +96,37 @@ public class MyWidget implements EntryPoint {
 # Compilation
 Your project should now be ready to be compiled. Since Gin uses Guice at compile-time and Guice operates on compiled java classes, you'll have to provide the compiled java classes to the gwt compiler. Example from an ant build file:
 
+
 ```
-<!-- Note the reference to the compiled java classes -->
-<pathelement location="war/WEB-INF/classes"/>
-<path refid="project.libs"/>
-</classpath>
-<arg value="com.example.myapp.MyApp"/>
+<target name="javac" description="Compiles Java types needed during GWT compilation">
+  <mkdir dir="war/WEB-INF/classes"/>
+  <javac srcdir="src" destdir="war/WEB-INF/classes">
+    <classpath refid="project.libs"/>
+  </javac>
+</target>
+
+<target name="gwtc" depends="javac" description="GWT Web Compilation">
+  <java classname="com.google.gwt.dev.Compiler">
+    <classpath>
+      <pathelement location="src"/>
+
+       <!-- Note the reference to the compiled java classes -->
+      <pathelement location="war/WEB-INF/classes"/>
+      <path refid="project.libs"/>
+    </classpath>
+     <arg value="com.example.myapp.MyApp"/>
+  </java>
+</target>
 ```
 
 # Full Example
-You can find an example for Gin project layout and compilation in our samples collection.
+You can find an example for Gin project layout and compilation in our [samples collection](https://github.com/metteo/google-gin/tree/master/samples).
 
 # Gin "Magic"
 Gin tries to make injection painless and remove as much boilerplate from your code as possible. To do that the generated code includes some magic behind the scenes which is explained here.
 
 ## Deferred Binding
-One way Gin optimizes code is by automating GWT deferred binding. So if you inject an interface or class* bound through deferred binding (but not through a Guice/Gin binding), Gin will internally call GWT.create on it and inject the result. One example are GWT messages and constants (used for i18n purposes):
+One way Gin optimizes code is by automating GWT [deferred binding](http://www.gwtproject.org/doc/latest/DevGuideCodingBasics.html#DevGuideDeferredBinding). So if you inject an interface or class* bound through deferred binding (but not through a Guice/Gin binding), Gin will internally call `GWT.create` on it and inject the result. One example are GWT [messages](http://www.gwtproject.org/javadoc/latest/com/google/gwt/i18n/client/Messages.html) and [constants](http://www.gwtproject.org/javadoc/latest/com/google/gwt/i18n/client/Constants.html) (used for i18n purposes):
 
 ```
 public interface MyConstants extends Constants {
@@ -121,10 +144,10 @@ public class MyWidget {
 
 Note: Gin will not bind the instances created through `GWT.create` in singleton scope. That should not cause unnecessary overhead though, since deferred binding generators usually implement singleton patterns in their generated code.
 
-\* Gin creates all instances through GWT.create (instead of new) for which it is legal: interfaces and classes with default constructors (whether they have an @Inject annotation or not).
+\* Gin creates all instances through `GWT.create` (instead of new) for which it is legal: interfaces and classes with default constructors (whether they have an @Inject annotation or not).
 
 ## Remote Services
-The `RemoteService` magic Gin performs is an extension of the deferred binding optimization explained above. Every time Gin is asked to inject an asynchronous remote service, it will inject an instance retrieved through calling `GWT.create` on its regular remote service:
+The `RemoteService` magic Gin performs is an extension of the deferred binding optimization explained above. Every time Gin is asked to inject an [asynchronous remote service](http://www.gwtproject.org/doc/latest/DevGuideServerCommunication.html#DevGuideMakingACall), it will inject an instance retrieved through calling `GWT.create` on its regular remote service:
 
 ```
 public interface MyRemoteService extends RemoteService { ... }
