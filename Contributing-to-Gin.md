@@ -15,7 +15,7 @@ This process applies for committers and non-committers alike.
 
 **Prerequisites:** 
 * Make sure that you're a member of the google-gin mailing list. 
-* Submit a contributor license agreement, if you have not done so before (you can do this electronically).
+* Submit a [contributor license agreement](http://www.gwtproject.org/makinggwtbetter.html?csw=1#clas), if you have not done so before (you can do this electronically).
 
 **Process:** 
 1. Create an issue in the GIN issue tracker, if needed. For simple internal changes, this step can be omitted. 
