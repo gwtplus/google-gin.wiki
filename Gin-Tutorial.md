@@ -120,7 +120,7 @@ Your project should now be ready to be compiled. Since Gin uses Guice at compile
 ```
 
 # Full Example
-You can find an example for Gin project layout and compilation in our [samples collection](https://github.com/metteo/google-gin/tree/master/src/it/).
+You can find an example for Gin project layout and compilation in our [samples collection](https://github.com/gwtplus/google-gin/tree/master/src/it/).
 
 # Gin "Magic"
 Gin tries to make injection painless and remove as much boilerplate from your code as possible. To do that the generated code includes some magic behind the scenes which is explained here.
