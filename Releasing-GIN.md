@@ -1,17 +1,20 @@
-# Snapshots #
-
-## 1. settings.xml:
+# settings.xml:
 ```
 <settings>
   <servers>
     <server>
       <id>sonatype-nexus-snapshots</id>
-      <username>grz3gorz.nowak</username>
+      <username>...</username>
       <password>...</password>
     </server>
     <server>
-        <id>gpg.passphrase</id>
-        <passphrase>...</passphrase>
+      <id>sonatype-nexus-staging</id>
+      <username>...</username>
+      <password>...</password>
+    </server>
+    <server>
+      <id>gpg.passphrase</id>
+      <passphrase>...</passphrase>
     </server>
   </servers>
 
@@ -29,31 +32,33 @@
   </activeProfiles>
 </settings>
 ```
-## 2. Deploy
+# Snapshots #
+
+## 1. Deploy
 
 `$ ./mvnw clean deploy -Prelease`
 
 # Releases #
 
-## 1. settings.xml
-
-## 2. Dry run prepare
+## 1. Dry run prepare
 
 `$ ./mvnw clean release:prepare -DdryRun=true -Prelease`
 
-## 3. Clean up after dry run
+## 2. Clean up after dry run
 
 `$ ./mvnw release:clean -Prelease`
 
-## 4. Prepare
+## 3. Prepare
 
 `$ ./mvnw release:prepare -Prelease`
 
-## 5. Push changes
+## 4. Push changes
 
 `$ git push`
 `$ git push --tags`
 
-## 3. Perform
+## 5. Perform
 
 `$ ./mvnw release:perform -Prelease`
+
+## 6. Inspect the upload at https://oss.sonatype.org/, close and release if OK
