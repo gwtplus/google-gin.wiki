@@ -37,9 +37,21 @@
 
 ## 1. settings.xml
 
-## 2. Prepare
+## 2. Dry run prepare
 
-`$ ./mvnw release:prepare`
+`$ ./mvnw clean release:prepare -DdryRun=true -Prelease`
+
+## 3. Clean up after dry run
+
+`$ ./mvnw release:clean -Prelease`
+
+## 4. Prepare
+
+`$ ./mvnw release:prepare -Prelease`
+
+## 5. Push changes
+
+`$ git push`
 
 ## 3. Perform
 
