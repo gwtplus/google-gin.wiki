@@ -1,4 +1,5 @@
 # Snapshots #
+
 ## 1. settings.xml:
 ```
 <settings>
@@ -28,12 +29,18 @@
   </activeProfiles>
 </settings>
 ```
+## 2. Deploy
+
+`$ ./mvnw clean deploy -Prelease`
+
+# Releases #
+
+## 1. settings.xml
+
 ## 2. Prepare
 
-`$ mvnw release:prepare`
+`$ ./mvnw release:prepare`
 
 ## 3. Perform
 
-`$ mvnw release:perform -Prelease`
-
-# Releases #
+`$ ./mvnw release:perform -Prelease`
