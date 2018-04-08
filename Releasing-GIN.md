@@ -5,12 +5,12 @@
   <servers>
     <server>
       <id>sonatype-nexus-snapshots</id>
-      <username>...</username>
+      <username>grz3gorz.nowak</username>
       <password>...</password>
     </server>
     <server>
-      <id>gpg.passphrase</id>
-      <password>...</password>
+        <id>gpg.passphrase</id>
+        <passphrase>...</passphrase>
     </server>
   </servers>
 
