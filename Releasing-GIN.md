@@ -52,6 +52,7 @@
 ## 5. Push changes
 
 `$ git push`
+`$ git push --tags`
 
 ## 3. Perform
 
