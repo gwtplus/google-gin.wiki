@@ -62,3 +62,12 @@
 `$ ./mvnw release:perform -Prelease`
 
 ## 6. Inspect the upload at https://oss.sonatype.org/, close and release if OK
+
+## 7. Update documentation
+
+ - GitHub release page
+ - GitHub wiki home
+ - GitHub compatibility
+ - Maven site
+ - Demos
+ - Javadoc
