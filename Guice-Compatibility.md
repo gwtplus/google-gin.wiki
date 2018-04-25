@@ -18,7 +18,7 @@ Here we compare the current GIN trunk with Guice 1.0 and 2.0. The feature list i
 
 **P** = Planned (possible)
 
-**G** = Guice (abbrev. conserve space in MD)
+**G** = Guice (abbrev. to conserve space in MD)
 
 ## Configuration
 | Feature             | Guice 1.0 | Guice 2.0 | Guice 3.0 | Gin 1.0 | Gin 1.5 | Gin 2.0 | Gin 2.1 |
