@@ -18,6 +18,8 @@ Here we compare the current GIN trunk with Guice 1.0 and 2.0. The feature list i
 
 **P** = Planned (possible)
 
+**G** = Guice (abbrev. conserve space in MD)
+
 ## Configuration
 | Feature             | Guice 1.0 | Guice 2.0 | Guice 3.0 | Gin 1.0 | Gin 1.5 | Gin 2.0 | Gin 2.1 |
 |:--------------------|:----------|:----------|:----------|:--------|:--------|:--------|:--------|
@@ -55,11 +57,11 @@ Here we compare the current GIN trunk with Guice 1.0 and 2.0. The feature list i
 
 ## Runtime
 
-| Feature                      | Guice 1.0 | Guice 2.0 | Guice 3.0 | GIN 1.0 | GIN 1.5 | GIN 2.0 | GIN 2.1 |
-|:-----------------------------|:----------|:----------|:----------|:--------|:--------|:--------|:--------|
-| Constructor injection        | A         | A         | A         | A       | A       | A       | A       |
-| Field injection              | A         | A         | A         | A       | A       | A       | A       |
-| Method injection             | A         | A         | A         | A       | A       | A       | A       |
-| Method interception (AOP)    | A         | A         | A         | N/A     | N/A     | N/A     | N/A     |
-| Injector.injectMembers       | A         | A         | A         | A       | A       | A       | A       |
-| Injection of private members | A         | A         | A         | A       | A       | A       | A       |
+| Feature                 | G 1.0 | G 2.0 | G 3.0 | G 4.2 | Gin 1.0 | Gin 1.5 | Gin 2.0 | Gin 2.1 | Gin 3.0 |
+|:------------------------|:------|:------|:------|:------|:--------|:--------|:--------|:--------|:--------|
+| Constructor inj.        | A     | A     | A     | A     | A       | A       | A       | A       | A       |
+| Field inj.              | A     | A     | A     | A     | A       | A       | A       | A       | A       |
+| Method inj.             | A     | A     | A     | A     | A       | A       | A       | A       | A       |
+| Method intercep. (AOP)  | A     | A     | A     | A     | N/A     | N/A     | N/A     | N/A     | N/A     |
+| Injector.injectMembers  | A     | A     | A     | A     | A       | A       | A       | A       | A       |
+| Inj. of private members | A     | A     | A     | A     | A       | A       | A       | A       | A       |
