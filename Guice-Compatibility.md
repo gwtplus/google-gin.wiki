@@ -52,6 +52,8 @@ Here we compare the current GIN trunk with Guice 1.0 and 2.0. The feature list i
 | Custom injections   | N/A   | A     | A     | A     | N/A     | N/A     | N/A     | N/A     | N/A     |
 | Throwing/checked provider | N/A | N/A | A   | A     | N/A     | N/A     | N/A     | N/A     | N/A     |
 | Inject Package Private Types | A | A | A    | A     | N/A     | N/A     | A       | N/A     | N/A     |
+| require@InjectOnConstructor | N/A | N/A | N/A | A   | N/A     | N/A     | N/A     | N/A     | P       |
+| `DaggerAdapter`     | N/A   | N/A   | N/A   | A     | N/A     | N/A     | N/A     | N/A     | P       |
 
 \* using GinModule
 
